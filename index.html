@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1a1a2e">
+    <title>Shave Blade Lives</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <link rel="apple-touch-icon" href="icon.svg">
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast">Notificación</div>
+
+    <div class="app-container">
+
+        <header>
+            <h1>Razor Blade's Life</h1>
+            <p class="subtitle">Gestior de vida útil de las navajas de afeitar</p>
+        </header>
+
+        <!-- Main Stats Card -->
+        <main>
+            <div class="card glass-effect">
+                <div class="stat-header">Hoja en uso</div>
+
+                <div class="progress-ring-container">
+                    <svg class="progress-ring" width="180" height="180">
+                        <circle class="progress-ring__circle-bg" stroke="rgba(255,255,255,0.1)" stroke-width="12"
+                            fill="transparent" r="80" cx="90" cy="90" />
+                        <circle id="progressCircle" class="progress-ring__circle" stroke="#00f2fe" stroke-width="12"
+                            fill="transparent" r="80" cx="90" cy="90" />
+                    </svg>
+                    <div class="progress-text">
+                        <span id="usesLeft" class="number">--</span>
+                        <span class="label">usos restantes</span>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="btnShave">
+                        <span class="icon">Afeitar 🪒</span>
+                    </button>
+                    <button class="btn btn-secondary" id="btnReplaceBlade">
+                        <span class="icon">Cambiar Hoja 🔄</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Inventory Stats -->
+            <div class="inventory-section">
+                <div class="card inventory-card glass-effect relative">
+                    <div class="inventory-info">
+                        <h2>Repuestos Disponibles</h2>
+                        <div class="inventory-count">
+                            <span id="spareBladesCount" class="count-number">--</span>
+                        </div>
+                    </div>
+
+                    <button class="btn-icon add-inventory-btn" id="btnAddSpares" title="Añadir repuestos">
+                        <span class="icon">+</span>
+                    </button>
+                </div>
+
+                <div id="buyWarning" class="warning-alert hidden">
+                    ⚠️ Estás usando la última hoja. ¡Recuerda comprar repuestos! ⚠️
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Settings Modal -->
+        <div id="settingsModal" class="modal hidden">
+            <div class="modal-content glass-effect">
+                <h3>Configuración</h3>
+
+                <div class="input-group">
+                    <label for="inputMaxUses">Max. usos por hoja:</label>
+                    <input type="number" id="inputMaxUses" min="1" max="100" value="10">
+                </div>
+
+                <div class="input-group">
+                    <label for="inputAddSpares">Añadir repuestos:</label>
+                    <input type="number" id="inputAddSpares" min="1" max="50" value="4">
+                </div>
+
+                <div class="modal-actions">
+                    <button class="btn btn-secondary" id="btnCancelSettings">Cancelar</button>
+                    <button class="btn btn-primary" id="btnSaveSettings">Guardar</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Script -->
+    <script src="app.js"></script>
+</body>
+
+</html>
